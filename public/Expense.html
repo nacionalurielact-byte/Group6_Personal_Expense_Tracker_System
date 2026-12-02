@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PayTrack Hub - Personal Expense & E-Wallet Tracker</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -21,15 +20,12 @@
       }
     }
   </script>
-  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -41,7 +37,6 @@
       background: rgba(156, 163, 175, 0.4);
       border-radius: 9999px;
     }
-    /* Dynamic Device Mockup Styling */
     .phone-notch {
       width: 120px;
       height: 20px;
@@ -54,26 +49,16 @@
       transform: translateX(-50%);
       z-index: 50;
     }
-    /* Glow animations */
     .pulse-glow {
       box-shadow: 0 0 25px -5px rgba(59, 130, 246, 0.5);
     }
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300">
-
-  <!-- APP ROOT -->
   <div id="app" class="min-h-screen flex flex-col">
-
-    <!-- ========================================== -->
-    <!-- SECTION 1: LANDING & AUTH SYSTEM           -->
-    <!-- ========================================== -->
     <div id="landing-screen" class="hidden min-h-screen flex flex-col justify-between bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white relative overflow-hidden">
-      <!-- Background Ambient Glows -->
       <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-      <!-- Landing Nav -->
       <nav class="max-w-7xl w-full mx-auto px-6 py-6 flex justify-between items-center relative z-10">
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/30">
@@ -86,8 +71,6 @@
           <button onclick="openAuthModal('signup')" class="px-5 py-2.5 text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg shadow-blue-600/30 transition transform active:scale-95">Get Started</button>
         </div>
       </nav>
-
-      <!-- Hero Section -->
       <main class="max-w-5xl mx-auto px-6 text-center my-auto py-12 relative z-10">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
           <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Live Multi-Wallet Sync Simulation
@@ -105,14 +88,10 @@
           </button>
         </div>
       </main>
-
-      <!-- Footer -->
       <footer class="text-center py-6 text-xs text-slate-500 border-t border-slate-800/80">
         PayTrack Hub &copy; 2026 - Interactive Personal Expense Tracker Engine
       </footer>
     </div>
-
-    <!-- AUTH MODAL -->
     <div id="auth-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
@@ -150,17 +129,9 @@
         </div>
       </div>
     </div>
-
-
-    <!-- ========================================== -->
-    <!-- SECTION 2: OFFICIAL DASHBOARD VIEW         -->
-    <!-- ========================================== -->
     <div id="dashboard-screen" class="hidden min-h-screen flex flex-col md:flex-row bg-slate-100 dark:bg-slate-950">
-
-      <!-- LEFT SIDEBAR / HEADER -->
       <aside class="w-full md:w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between shrink-0">
         <div>
-          <!-- App Header -->
           <div class="p-6 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
             <div class="flex items-center space-x-3">
               <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20">
@@ -172,8 +143,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Profile Badge Section -->
           <div class="p-5 mx-4 my-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/50 flex items-center space-x-3">
             <div id="user-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold flex items-center justify-center text-lg shadow-sm shrink-0">
               UN
@@ -183,8 +152,6 @@
               <p id="user-email-tag" class="text-xs text-slate-500 dark:text-slate-400 truncate">@uriel</p>
             </div>
           </div>
-
-          <!-- Navigation Links -->
           <nav class="px-4 space-y-1">
             <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold text-sm">
               <i class="fa-solid fa-chart-pie w-5"></i>
@@ -200,17 +167,11 @@
             </button>
           </nav>
         </div>
-
-        <!-- System Version Info -->
         <div class="p-4 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-400 text-center">
           Connected Localhost:3000
         </div>
       </aside>
-
-      <!-- MAIN CONTENT DASHBOARD AREA -->
       <main class="flex-1 overflow-y-auto p-4 md:p-8">
-
-        <!-- TOP BAR & QUICK STATUS -->
         <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Financial Overview</h1>
@@ -227,8 +188,6 @@
             </button>
           </div>
         </header>
-
-        <!-- LIVE GCASH DETECTION ALERT BANNER -->
         <div id="gcash-live-banner" class="hidden mb-6 p-4 rounded-2xl bg-blue-600 text-white shadow-lg flex items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">
@@ -243,8 +202,6 @@
             View GCash History
           </button>
         </div>
-
-        <!-- TOTAL COMBINED BALANCE CARD -->
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white p-6 md:p-8 shadow-2xl mb-8">
           <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
@@ -271,16 +228,12 @@
             </div>
           </div>
         </div>
-
-        <!-- E-WALLETS & BANK CONTAINERS (INTERACTIVE CARDS) -->
         <div class="mb-8">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-lg font-bold">Connected Accounts & E-Wallets</h3>
             <span class="text-xs text-slate-500 dark:text-slate-400">Click account to filter ledger history</span>
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="accounts-grid">
-            <!-- GCash Container -->
             <div onclick="selectAccount('gcash')" id="card-gcash" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-gcash absolute left-0 top-0"></div>
               <div class="flex items-center justify-between mb-3 pl-2">
@@ -297,8 +250,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- PayMaya Container -->
             <div onclick="selectAccount('maya')" id="card-maya" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-maya absolute left-0 top-0"></div>
               <div class="flex items-center justify-between mb-3 pl-2">
@@ -315,8 +266,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- BDO Container -->
             <div onclick="selectAccount('bdo')" id="card-bdo" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-900 dark:hover:border-blue-700 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-bdo absolute left-0 top-0"></div>
               <div class="flex items-center justify-between mb-3 pl-2">
@@ -332,9 +281,7 @@
                   ₱<span id="balance-bdo">0.00</span>
                 </div>
               </div>
-            </div>
-
-            <!-- PayPal Container -->
+            </div>->
             <div onclick="selectAccount('paypal')" id="card-paypal" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-600 dark:hover:border-indigo-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-paypal absolute left-0 top-0"></div>
               <div class="flex items-center justify-between mb-3 pl-2">
@@ -353,8 +300,6 @@
             </div>
           </div>
         </div>
-
-        <!-- TRANSACTION HISTORY LEDGER SECTION -->
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
@@ -363,20 +308,15 @@
             </div>
 
             <div class="flex items-center gap-3">
-              <!-- Filter Pill Clear -->
               <button id="reset-filter-btn" onclick="selectAccount('all')" class="hidden px-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">
                 Reset Filter <i class="fa-solid fa-xmark ml-1"></i>
               </button>
-
-              <!-- Search Bar -->
               <div class="relative w-full sm:w-64">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-xs text-slate-400"></i>
                 <input type="text" id="search-input" oninput="renderTransactions()" placeholder="Search any item you bought..." class="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
             </div>
           </div>
-
-          <!-- History Table/List -->
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -388,11 +328,8 @@
                 </tr>
               </thead>
               <tbody id="transaction-ledger-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
-                <!-- Dynamic Ledger Entries inserted here -->
               </tbody>
             </table>
-
-            <!-- Empty State -->
             <div id="empty-ledger-state" class="hidden py-12 text-center text-slate-400">
               <i class="fa-solid fa-receipt text-3xl mb-3 opacity-40"></i>
               <p class="text-sm">No expenses recorded yet for this selection.</p>
@@ -401,12 +338,6 @@
         </div>
       </main>
     </div>
-
-    <!-- ========================================== -->
-    <!-- MODALS: SETTINGS, API & MANUAL EXPENSE     -->
-    <!-- ========================================== -->
-
-    <!-- SETTINGS MODAL -->
     <div id="settings-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
@@ -416,7 +347,6 @@
         <h3 class="text-xl font-bold mb-4">Account & System Settings</h3>
 
         <div class="space-y-6">
-          <!-- Dark Mode Toggle -->
           <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl">
             <div class="flex items-center space-x-3">
               <i class="fa-solid fa-moon text-indigo-500 text-lg"></i>
@@ -429,8 +359,6 @@
               <div class="w-4 h-4 bg-white rounded-full shadow-md transform dark:translate-x-6 transition duration-300"></div>
             </button>
           </div>
-
-          <!-- Display Name Change with Verification -->
           <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-3">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Update Profile Name</label>
             <input type="text" id="setting-name-input" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none" placeholder="New Display Name">
@@ -439,8 +367,6 @@
               Verify & Update Name
             </button>
           </div>
-
-          <!-- Log Out Button Inside Settings -->
           <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
             <button onclick="logoutUser()" type="button" class="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-sm font-semibold transition">
               <i class="fa-solid fa-right-from-bracket"></i>
@@ -450,8 +376,6 @@
         </div>
       </div>
     </div>
-
-    <!-- NODE.JS / PHONE API CONFIG MODAL -->
     <div id="api-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closeApiDocsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
@@ -486,8 +410,6 @@
         </div>
       </div>
     </div>
-
-    <!-- MANUAL SIMULATION / EXPENSE MODAL -->
     <div id="expense-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closePurchaseModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
@@ -526,9 +448,6 @@
 
   </div>
 
-  <!-- ========================================== -->
-  <!-- APPLICATION ENGINE & LOGIC                 -->
-  <!-- ========================================== -->
   <script>
     const API_BASE = window.location.origin;
 
@@ -552,8 +471,6 @@
         document.documentElement.classList.remove('dark');
       }
     }
-
-    // AUTH FUNCTIONS
     function showLandingScreen() {
       stopGcashDetectorPolling();
       document.getElementById('landing-screen').classList.remove('hidden');
@@ -636,7 +553,6 @@
           updateDashboardData();
         }
       } catch (err) {
-        // Silent retry during background polling
       }
     }
 
@@ -721,8 +637,6 @@
       closeSettingsModal();
       showLandingScreen();
     }
-
-    // MODAL HANDLERS
     function openApiDocsModal() {
       document.getElementById('api-modal').classList.remove('hidden');
     }
@@ -741,8 +655,6 @@
     function closeSettingsModal() {
       document.getElementById('settings-modal').classList.add('hidden');
     }
-
-    // THEME MODE TOGGLE
     async function toggleDarkMode() {
       if (!currentUser) return;
       currentUser.isDarkMode = !currentUser.isDarkMode;
@@ -786,8 +698,6 @@
         alert('Error updating name on server.');
       }
     }
-
-    // DASHBOARD DATA RENDERERS
     function updateDashboardData() {
       if (!currentUser) return;
 
