@@ -1,0 +1,110 @@
+{
+  "uriel": {
+    "name": "Uriel Nacional",
+    "username": "uriel",
+    "password": "password123",
+    "isDarkMode": true,
+    "balances": {
+      "gcash": 14438,
+      "maya": 5200.5,
+      "bdo": 45300,
+      "paypal": 1250
+    },
+    "transactions": [
+      {
+        "id": 1796127414613,
+        "title": "Send to Carlo Mendoza",
+        "amount": 250,
+        "wallet": "gcash",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 8:16:54 PM"
+      },
+      {
+        "id": 1796127404292,
+        "title": "Pay Marco Santos",
+        "amount": 2000,
+        "wallet": "maya",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 8:16:44 PM"
+      },
+      {
+        "id": 1796127353349,
+        "title": "Pay Bea Reyes",
+        "amount": 500,
+        "wallet": "maya",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 8:15:53 PM"
+      },
+      {
+        "id": 1796127331175,
+        "title": "Pay Bea Reyes",
+        "amount": 500,
+        "wallet": "maya",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 8:15:31 PM"
+      },
+      {
+        "id": 1796100920840,
+        "title": "Send to Marco Santos",
+        "amount": 250,
+        "wallet": "gcash",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 12:55:20 PM"
+      },
+      {
+        "id": 1796100846719,
+        "title": "Send to Lia Cruz",
+        "amount": 250,
+        "wallet": "gcash",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 12:54:06 PM"
+      },
+      {
+        "id": 1796100727545,
+        "title": "Send to Marco Santos",
+        "amount": 12,
+        "wallet": "gcash",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 12:52:07 PM"
+      },
+      {
+        "id": 1796100707200,
+        "title": "Send to Marco Santos",
+        "amount": 250,
+        "wallet": "gcash",
+        "icon": "fa-paper-plane",
+        "timestamp": "12/1/2026, 12:51:47 PM"
+      },
+      {
+        "id": 1,
+        "title": "Shoes",
+        "amount": 3499,
+        "wallet": "gcash",
+        "icon": "fa-shoe-prints",
+        "timestamp": "2026-12-01 08:30 AM"
+      },
+      {
+        "id": 2,
+        "title": "Coffee",
+        "amount": 185,
+        "wallet": "maya",
+        "icon": "fa-mug-hot",
+        "timestamp": "2026-12-01 07:45 AM"
+      }
+    ],
+    "contacts": [
+      {
+        "name": "Marco Santos",
+        "number": "0917 555 0142"
+      },
+      {
+        "name": "Bea Reyes",
+        "number": "0918 555 0189"
+      },
+      {
+        "name": "Lia Cruz",
+        "number": "0995 555 0198"
+      }
+    ]
+  }
+}
