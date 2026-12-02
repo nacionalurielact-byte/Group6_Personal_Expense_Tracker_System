@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PayTrack Hub - Personal Expense & E-Wallet Tracker</title>
+  <title>PayTrackSystem - Personal Expense Tracker System</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -55,22 +55,26 @@
   </style>
 </head>
 <body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300">
+
   <div id="app" class="min-h-screen flex flex-col">
+
     <div id="landing-screen" class="hidden min-h-screen flex flex-col justify-between bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white relative overflow-hidden">
       <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
       <nav class="max-w-7xl w-full mx-auto px-6 py-6 flex justify-between items-center relative z-10">
         <div class="flex items-center space-x-3">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/30">
             <i class="fa-solid font-bold fa-wallet"></i>
           </div>
-          <span class="text-xl font-bold tracking-tight text-white">PayTrack<span class="text-blue-400">Hub</span></span>
+          <span class="text-xl font-bold tracking-tight text-white">PayTrack<span class="text-blue-400">System</span></span>
         </div>
         <div class="flex items-center space-x-4">
           <button onclick="openAuthModal('login')" class="px-5 py-2.5 text-sm font-semibold text-slate-200 hover:text-white transition">Log In</button>
           <button onclick="openAuthModal('signup')" class="px-5 py-2.5 text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg shadow-blue-600/30 transition transform active:scale-95">Get Started</button>
         </div>
       </nav>
+
       <main class="max-w-5xl mx-auto px-6 text-center my-auto py-12 relative z-10">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-6">
           <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span> Live Multi-Wallet Sync Simulation
@@ -80,7 +84,7 @@
           <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-teal-300 bg-clip-text text-transparent">GCash, Maya & Bank Accounts</span>
         </h1>
         <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-          Monitor your balances, run real-time payment simulations from your phone demo, and analyze itemized purchase histories—all in one unified hub.
+          Monitor your balances, run real-time payment simulations from your phone demo, and analyze itemized purchase histories—all in one unified system.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
           <button onclick="openAuthModal('login')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow-xl shadow-blue-600/25 transition transform hover:-translate-y-0.5">
@@ -88,10 +92,12 @@
           </button>
         </div>
       </main>
+
       <footer class="text-center py-6 text-xs text-slate-500 border-t border-slate-800/80">
-        PayTrack Hub &copy; 2026 - Interactive Personal Expense Tracker Engine
+        PayTrackSystem &copy; 2026 - Personal Expense Tracker System
       </footer>
     </div>
+
     <div id="auth-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 md:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg">
@@ -108,11 +114,15 @@
         <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
           <div id="name-field" class="hidden">
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Full Name</label>
-            <input type="text" id="auth-name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Uriel Nacional">
+            <input type="text" id="auth-name" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Uriel Nacional">
+          </div>
+          <div id="gmail-field" class="hidden">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Gmail</label>
+            <input type="email" id="auth-gmail" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="uriel@gmail.com">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Username or Folder</label>
-            <input type="text" id="auth-username" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. uriel">
+            <label id="login-identifier-label" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Username or Gmail</label>
+            <input type="text" id="auth-username" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="uriel or uriel@gmail.com">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase mb-1">Password</label>
@@ -129,7 +139,9 @@
         </div>
       </div>
     </div>
+
     <div id="dashboard-screen" class="hidden min-h-screen flex flex-col md:flex-row bg-slate-100 dark:bg-slate-950">
+
       <aside class="w-full md:w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between shrink-0">
         <div>
           <div class="p-6 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
@@ -138,20 +150,22 @@
                 <i class="fa-solid fa-wallet text-sm"></i>
               </div>
               <div class="leading-none">
-                <h2 class="font-bold text-base tracking-tight">PayTrack<span class="text-blue-500">Hub</span></h2>
+                <h2 class="font-bold text-base tracking-tight">PayTrack<span class="text-blue-500">System</span></h2>
                 <span class="text-[10px] text-slate-400 font-mono">localhost:3000</span>
               </div>
             </div>
           </div>
+
           <div class="p-5 mx-4 my-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/50 flex items-center space-x-3">
             <div id="user-avatar" class="w-11 h-11 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white font-bold flex items-center justify-center text-lg shadow-sm shrink-0">
               UN
             </div>
             <div class="overflow-hidden">
               <h4 id="user-display-name" class="font-bold text-sm truncate">User</h4>
-              <p id="user-email-tag" class="text-xs text-slate-500 dark:text-slate-400 truncate">@uriel</p>
+              <p id="user-email-tag" class="text-xs text-slate-500 dark:text-slate-400 truncate">uriel@gmail.com</p>
             </div>
           </div>
+
           <nav class="px-4 space-y-1">
             <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold text-sm">
               <i class="fa-solid fa-chart-pie w-5"></i>
@@ -167,11 +181,14 @@
             </button>
           </nav>
         </div>
+
         <div class="p-4 border-t border-slate-100 dark:border-slate-800/80 text-xs text-slate-400 text-center">
           Connected Localhost:3000
         </div>
       </aside>
+
       <main class="flex-1 overflow-y-auto p-4 md:p-8">
+
         <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
             <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Financial Overview</h1>
@@ -188,6 +205,7 @@
             </button>
           </div>
         </header>
+
         <div id="gcash-live-banner" class="hidden mb-6 p-4 rounded-2xl bg-blue-600 text-white shadow-lg flex items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">
@@ -202,6 +220,7 @@
             View GCash History
           </button>
         </div>
+
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white p-6 md:p-8 shadow-2xl mb-8">
           <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
@@ -228,11 +247,13 @@
             </div>
           </div>
         </div>
+
         <div class="mb-8">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-lg font-bold">Connected Accounts & E-Wallets</h3>
             <span class="text-xs text-slate-500 dark:text-slate-400">Click account to filter ledger history</span>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="accounts-grid">
             <div onclick="selectAccount('gcash')" id="card-gcash" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-gcash absolute left-0 top-0"></div>
@@ -250,6 +271,7 @@
                 </div>
               </div>
             </div>
+
             <div onclick="selectAccount('maya')" id="card-maya" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-maya absolute left-0 top-0"></div>
               <div class="flex items-center justify-between mb-3 pl-2">
@@ -266,6 +288,7 @@
                 </div>
               </div>
             </div>
+
             <div onclick="selectAccount('bdo')" id="card-bdo" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-900 dark:hover:border-blue-700 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-bdo absolute left-0 top-0"></div>
               <div class="flex items-center justify-between mb-3 pl-2">
@@ -281,7 +304,8 @@
                   ₱<span id="balance-bdo">0.00</span>
                 </div>
               </div>
-            </div>->
+            </div>
+
             <div onclick="selectAccount('paypal')" id="card-paypal" class="account-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-600 dark:hover:border-indigo-500 transition shadow-sm hover:shadow-md relative overflow-hidden group">
               <div class="w-2 h-full bg-paypal absolute left-0 top-0"></div>
               <div class="flex items-center justify-between mb-3 pl-2">
@@ -300,6 +324,7 @@
             </div>
           </div>
         </div>
+
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
@@ -311,12 +336,14 @@
               <button id="reset-filter-btn" onclick="selectAccount('all')" class="hidden px-3 py-1.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">
                 Reset Filter <i class="fa-solid fa-xmark ml-1"></i>
               </button>
+
               <div class="relative w-full sm:w-64">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-xs text-slate-400"></i>
                 <input type="text" id="search-input" oninput="renderTransactions()" placeholder="Search any item you bought..." class="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
               </div>
             </div>
           </div>
+
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -330,6 +357,7 @@
               <tbody id="transaction-ledger-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
               </tbody>
             </table>
+
             <div id="empty-ledger-state" class="hidden py-12 text-center text-slate-400">
               <i class="fa-solid fa-receipt text-3xl mb-3 opacity-40"></i>
               <p class="text-sm">No expenses recorded yet for this selection.</p>
@@ -338,6 +366,7 @@
         </div>
       </main>
     </div>
+
     <div id="settings-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closeSettingsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
@@ -359,6 +388,7 @@
               <div class="w-4 h-4 bg-white rounded-full shadow-md transform dark:translate-x-6 transition duration-300"></div>
             </button>
           </div>
+
           <div class="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl space-y-3">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Update Profile Name</label>
             <input type="text" id="setting-name-input" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none" placeholder="New Display Name">
@@ -367,6 +397,7 @@
               Verify & Update Name
             </button>
           </div>
+
           <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
             <button onclick="logoutUser()" type="button" class="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-sm font-semibold transition">
               <i class="fa-solid fa-right-from-bracket"></i>
@@ -376,6 +407,7 @@
         </div>
       </div>
     </div>
+
     <div id="api-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closeApiDocsModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
@@ -398,8 +430,7 @@
           </p>
 
           <div class="bg-slate-900 text-slate-100 p-3.5 rounded-xl font-mono space-y-1">
-            <span class="text-emerald-400 font-bold">// POST Endpoint for GCash Payment Detection</span>
-            <div class="text-slate-300">POST /api/purchase</div>
+            <span class="text-emerald-400 font-bold">POST /api/purchase</span>
             <div class="text-slate-400 mt-2">{</div>
             <div class="text-slate-300 pl-4">"username": "uriel",</div>
             <div class="text-slate-300 pl-4">"item": "Any Item You Bought",</div>
@@ -410,6 +441,7 @@
         </div>
       </div>
     </div>
+
     <div id="expense-modal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 relative">
         <button onclick="closePurchaseModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">
@@ -471,6 +503,16 @@
         document.documentElement.classList.remove('dark');
       }
     }
+
+    function getUserGmail(user) {
+      if (!user) return '';
+      if (user.gmail && String(user.gmail).trim()) {
+        return String(user.gmail).trim();
+      }
+      const base = String(user.username || 'user').trim().toLowerCase();
+      return base.includes('@') ? base : `${base}@gmail.com`;
+    }
+
     function showLandingScreen() {
       stopGcashDetectorPolling();
       document.getElementById('landing-screen').classList.remove('hidden');
@@ -575,21 +617,30 @@
       const title = document.getElementById('auth-title');
       const subtitle = document.getElementById('auth-subtitle');
       const nameField = document.getElementById('name-field');
+      const gmailField = document.getElementById('gmail-field');
+      const gmailInput = document.getElementById('auth-gmail');
+      const identifierLabel = document.getElementById('login-identifier-label');
       const submitBtn = document.getElementById('auth-submit-btn');
       const toggleText = document.getElementById('auth-toggle-text');
       const toggleBtn = document.getElementById('auth-toggle-btn');
 
       if (authMode === 'signup') {
-        title.innerText = 'Create Account Folder';
-        subtitle.innerText = 'Your data will be stored securely in your folder';
+        title.innerText = 'Create Account';
+        subtitle.innerText = 'Fill in your details to create your account';
         nameField.classList.remove('hidden');
-        submitBtn.innerText = 'Sign Up';
+        gmailField.classList.remove('hidden');
+        gmailInput.required = true;
+        identifierLabel.innerText = 'Username';
+        submitBtn.innerText = 'Create Account';
         toggleText.innerText = 'Already have an account?';
         toggleBtn.innerText = 'Log In';
       } else {
         title.innerText = 'Welcome Back';
-        subtitle.innerText = 'Log in to open your personal expense folder';
+        subtitle.innerText = 'Log in with your username or Gmail to access your account';
         nameField.classList.add('hidden');
+        gmailField.classList.add('hidden');
+        gmailInput.required = false;
+        identifierLabel.innerText = 'Username or Gmail';
         submitBtn.innerText = 'Log In';
         toggleText.innerText = "Don't have an account?";
         toggleBtn.innerText = 'Sign Up';
@@ -598,14 +649,17 @@
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
-      const usernameInput = document.getElementById('auth-username').value.trim().toLowerCase();
+      const rawIdentifier = document.getElementById('auth-username').value.trim().toLowerCase();
+      const usernameInput = rawIdentifier.includes('@') ? rawIdentifier.split('@')[0] : rawIdentifier;
       const passwordInput = document.getElementById('auth-password').value;
       const nameInput = document.getElementById('auth-name').value.trim();
+      const gmailInput = document.getElementById('auth-gmail').value.trim().toLowerCase();
 
       const endpoint = authMode === 'signup' ? '/api/auth/signup' : '/api/auth/login';
+      const resolvedGmail = gmailInput || (rawIdentifier.includes('@') ? rawIdentifier : `${usernameInput}@gmail.com`);
       const payload = authMode === 'signup'
-        ? { name: nameInput, username: usernameInput, password: passwordInput }
-        : { username: usernameInput, password: passwordInput };
+        ? { name: nameInput, username: usernameInput, gmail: resolvedGmail, password: passwordInput }
+        : { username: usernameInput, gmail: resolvedGmail, password: passwordInput };
 
       try {
         const res = await fetch(`${API_BASE}${endpoint}`, {
@@ -620,7 +674,10 @@
           return;
         }
 
-        currentUser = data.folder;
+        currentUser = {
+          ...data.folder,
+          gmail: data.folder?.gmail || resolvedGmail
+        };
         localStorage.setItem('paytrack_active_session', currentUser.username.toLowerCase());
         document.getElementById('auth-form').reset();
         closeAuthModal();
@@ -637,6 +694,7 @@
       closeSettingsModal();
       showLandingScreen();
     }
+
     function openApiDocsModal() {
       document.getElementById('api-modal').classList.remove('hidden');
     }
@@ -655,6 +713,7 @@
     function closeSettingsModal() {
       document.getElementById('settings-modal').classList.add('hidden');
     }
+
     async function toggleDarkMode() {
       if (!currentUser) return;
       currentUser.isDarkMode = !currentUser.isDarkMode;
@@ -689,7 +748,7 @@
         if (res.ok && data.success && data.folder) {
           currentUser = data.folder;
           updateDashboardData();
-          alert('Verification Successful! Updated profile folder name.');
+          alert('Verification Successful! Updated profile name.');
           closeSettingsModal();
         } else {
           alert(data.message || 'Could not update name.');
@@ -698,13 +757,14 @@
         alert('Error updating name on server.');
       }
     }
+
     function updateDashboardData() {
       if (!currentUser) return;
 
       const name = currentUser.name || currentUser.username || 'User';
       document.getElementById('user-display-name').innerText = name;
       document.getElementById('setting-name-input').value = name;
-      document.getElementById('user-email-tag').innerText = `@${currentUser.username}`;
+      document.getElementById('user-email-tag').innerText = getUserGmail(currentUser);
 
       const initials = name.split(/\s+/).filter(Boolean).map(n => n[0]).join('').toUpperCase().slice(0, 2);
       document.getElementById('user-avatar').innerText = initials || 'US';
