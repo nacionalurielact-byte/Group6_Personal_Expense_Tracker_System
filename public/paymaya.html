@@ -33,7 +33,6 @@
     body{
       background-color: black;
     }
-    /* Custom scrollbar hiding for clean horizontal tab scroll */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -44,32 +43,19 @@
   </style>
 </head>
 <body class="bg-gray-200 min-h-screen flex items-center justify-center p-0 md:p-6 font-sans text-slate-800 antialiased selection:bg-emerald-100">
-
-  <!-- Mobile Frame Container -->
   <div class="w-full max-w-[412px] h-[100vh] md:h-[860px] bg-white md:rounded-[48px] shadow-2xl relative overflow-hidden flex flex-col border-0 md:border-[8px] border-slate-900">
-
-    <!-- iOS Status Bar Area (Without Camera Notch / Dynamic Island) -->
     <div class="w-full pt-3 pb-1 px-7 flex items-center justify-between z-30 select-none bg-white">
       <span class="text-[15px] font-bold tracking-tight text-slate-900">9:41</span>
-      <!-- iOS Status Icons -->
       <div class="flex items-center space-x-1.5 text-slate-900">
-        <!-- Signal -->
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.2.2-.2.51 0 .71.1.1.23.15.35.15s.26-.05.35-.15l1.42-1.42C8.01 19.42 9.93 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/><path d="M7 12c0-2.76 2.24-5 5-5s5 2.24 5 5h-2c0-1.66-1.34-3-3-3s-3 1.34-3 3H7z"/></svg>
-        <!-- Wifi -->
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.3c3.82 0 7.29 1.5 9.85 3.93L12 20.08 2.15 11.23C4.71 8.8 8.18 7.3 12 7.3z"/></svg>
-        <!-- Battery -->
         <div class="w-5 h-2.5 border border-slate-900 rounded-[3px] p-[1px] flex items-center">
           <div class="h-full w-full bg-slate-900 rounded-[1px]"></div>
         </div>
       </div>
     </div>
-
-    <!-- Scrollable Body Content -->
     <div class="flex-1 overflow-y-auto no-scrollbar px-5 pt-3 pb-24 space-y-5">
-
-      <!-- Top Header Row -->
       <div class="flex items-center justify-between pt-1">
-        <!-- User Avatar & Folder Target -->
         <div class="flex items-center space-x-2.5">
           <div class="relative cursor-pointer transition hover:opacity-90">
             <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200"
@@ -83,8 +69,6 @@
                    class="text-xs font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-lg w-24 focus:outline-none focus:ring-2 focus:ring-emerald-400">
           </div>
         </div>
-
-        <!-- Chat / Notification Icon with Badge -->
         <button onclick="openSendModal()" class="relative p-2 rounded-full hover:bg-slate-100 transition active:scale-95" aria-label="Notifications">
           <svg class="w-7 h-7 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a.75.75 0 01-1.074-.85 5.978 5.978 0 011.523-2.61C4.301 16.03 3 14.125 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
@@ -92,25 +76,19 @@
           <span class="absolute top-1 right-1 w-4 h-4 bg-emerald-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">2</span>
         </button>
       </div>
-
-      <!-- Tab Navigation Scroll -->
       <div class="flex space-x-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-1">
         <button class="px-5 py-2 bg-slate-100 text-slate-900 font-bold text-sm rounded-full whitespace-nowrap shadow-sm">Wallet</button>
         <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Savings</button>
         <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Credit</button>
         <button class="px-5 py-2 text-slate-500 hover:text-slate-900 font-semibold text-sm rounded-full whitespace-nowrap transition">Loans</button>
       </div>
-
-      <!-- Main Balance Card -->
       <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-5">
-        <!-- Balance Row -->
         <div class="space-y-1">
           <div class="flex items-center justify-between">
             <div class="flex items-baseline space-x-1">
               <span class="text-2xl font-extrabold text-slate-900">₱</span>
               <span id="balanceText" class="text-3xl font-extrabold tracking-tight text-slate-900">8,200.50</span>
             </div>
-            <!-- Eye Toggle Button -->
             <button id="toggleBalance" class="text-slate-400 hover:text-slate-600 p-1 transition" aria-label="Toggle balance visibility">
               <svg id="eyeIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
@@ -123,8 +101,6 @@
             <button onclick="openSendModal()" class="text-emerald-500 font-bold hover:underline">Options</button>
           </div>
         </div>
-
-        <!-- Action Buttons Row -->
         <div class="grid grid-cols-2 gap-3 pt-1">
           <button onclick="openSendModal()" class="w-full py-3 bg-[#EAFCEF] hover:bg-[#d5f7de] text-emerald-600 font-bold text-sm rounded-2xl transition active:scale-95 flex items-center justify-center">
             Cash in
@@ -134,10 +110,7 @@
           </button>
         </div>
       </div>
-
-      <!-- Quick Action Grid (4 Icons) -->
       <div class="grid grid-cols-4 gap-3">
-        <!-- Receive -->
         <button onclick="openSendModal()" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -146,8 +119,6 @@
           </div>
           <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Receive</span>
         </button>
-
-        <!-- Pay bills -->
         <button onclick="openSendModal('Bills Payment')" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -156,8 +127,6 @@
           </div>
           <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Pay bills</span>
         </button>
-
-        <!-- Mall -->
         <button onclick="openSendModal('Mall Purchase')" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -166,8 +135,6 @@
           </div>
           <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Mall</span>
         </button>
-
-        <!-- Buy load -->
         <button onclick="openSendModal('Prepaid Load')" class="flex flex-col items-center space-y-2 group">
           <div class="w-14 h-14 bg-slate-50 group-hover:bg-slate-100 rounded-2xl flex items-center justify-center transition shadow-sm border border-slate-100">
             <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -177,19 +144,12 @@
           <span class="text-[11px] font-semibold text-slate-500 tracking-tight">Buy load</span>
         </button>
       </div>
-
-      <!-- Transactions Section -->
       <div class="bg-white rounded-3xl p-5 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] space-y-4">
-        <!-- Section Header -->
         <div class="flex items-center justify-between">
           <h2 class="font-bold text-slate-900 text-base">Transactions</h2>
           <button onclick="openSendModal()" class="text-xs font-bold text-emerald-500 hover:text-emerald-600 transition">+ Pay Contact</button>
         </div>
-
-        <!-- Transactions List -->
         <div id="maya-transactions-list" class="space-y-4">
-
-          <!-- Item 1: Starbucks Coffee (Expense) -->
           <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
             <div class="flex items-center space-x-3">
               <div class="w-11 h-11 rounded-full bg-[#006241] flex items-center justify-center text-white font-bold text-lg shadow-sm flex-shrink-0">
@@ -204,8 +164,6 @@
             </div>
             <span class="font-bold text-slate-900 text-sm">- ₱42.32</span>
           </div>
-
-          <!-- Item 2: Deposit Money (Expense/Transfer) -->
           <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
             <div class="flex items-center space-x-3">
               <div class="w-11 h-11 rounded-full bg-[#E5F9ED] text-emerald-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
@@ -218,8 +176,6 @@
             </div>
             <span class="font-bold text-slate-900 text-sm">- ₱500.00</span>
           </div>
-
-          <!-- Item 3: Starbucks Coffee (Refund/Income) -->
           <div class="flex items-center justify-between hover:bg-slate-50 p-1.5 -mx-1.5 rounded-xl transition cursor-pointer">
             <div class="flex items-center space-x-3">
               <div class="w-11 h-11 rounded-full bg-amber-100 flex items-center justify-center text-lg flex-shrink-0">
@@ -248,14 +204,10 @@
           </div>
           <button onclick="closeSendModal()" type="button" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
         </div>
-
-        <!-- Saved Contacts Picker -->
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1.5">Saved Contacts (Tap to Select)</label>
           <div id="saved-contacts-container" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
-
-        <!-- Add & Save New Contact -->
         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 space-y-2">
           <span class="block text-[10px] font-bold uppercase text-slate-500">Save New Contact</span>
           <div class="flex gap-2">
@@ -266,8 +218,6 @@
             </button>
           </div>
         </div>
-
-        <!-- Payment Form -->
         <form onsubmit="handleMayaPayment(event)" class="space-y-3">
           <div>
             <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Recipient / Item</label>
@@ -289,25 +239,17 @@
         </form>
       </div>
     </div>
-
-    <!-- Bottom Floating Navigation Bar -->
     <div class="absolute bottom-5 left-0 right-0 flex justify-center px-6 z-30 pointer-events-none">
       <div class="bg-black/90 backdrop-blur-md rounded-2xl py-2.5 px-6 flex items-center space-x-8 shadow-xl pointer-events-auto border border-white/10">
-
-        <!-- App Logo Icon (Active Green) -->
         <button class="text-emerald-400 hover:text-emerald-300 transition active:scale-95 p-1" aria-label="Home">
           <span class="font-extrabold text-2xl leading-none">m</span>
         </button>
-
-        <!-- QR Scanner Icon -->
         <button onclick="openSendModal()" class="text-slate-400 hover:text-white transition active:scale-95 p-1" aria-label="Scan QR Code">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 13.5h2.25v2.25H13.5v-2.25zM16.5 16.5h2.25v2.25H16.5v-2.25zM13.5 18.75h2.25v2.25H13.5v-2.25zM18.75 13.5h2.25v2.25h-2.25v-2.25z" />
           </svg>
         </button>
-
-        <!-- Grid Menu Icon -->
         <button class="text-slate-400 hover:text-white transition active:scale-95 p-1" aria-label="Menu Grid">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
@@ -318,8 +260,6 @@
     </div>
 
   </div>
-
-  <!-- Interactive Logic script for balance hiding, saved contacts, and payments -->
   <script>
     const API_BASE = window.location.origin;
     const CONTACTS_KEY = 'paymaya_saved_contacts';
@@ -506,7 +446,6 @@
           closeSendModal();
         }, 700);
       } catch (err) {
-        // Fallback local deduction if opened standalone without server
         if (realBalance < amount) {
           setPayStatus('Insufficient balance.', true);
           return;
