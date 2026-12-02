@@ -4,18 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GCash Dashboard</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f3f4f6;
         }
-        /* Custom scrollbar for horizontal scrolling sections */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -23,7 +19,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Reset and Global Styles */
         * {
             margin: 0;
             padding: 0;
@@ -38,8 +33,6 @@
             align-items: center;
             min-height: 100vh;
         }
-
-        /* Simulated Smartphone Viewport Wrapper */
         .phone-container {
             width: 375px;
             height: 812px;
@@ -52,10 +45,8 @@
             flex-direction: column;
             border: 8px solid #222;
         }
-
-        /* Status Bar Mockup */
         .status-bar {
-            background-color: #005ce6; /* Signature GCash Blue */
+            background-color: #005ce6;
             color: #ffffff;
             padding: 12px 24px 4px 24px;
             display: flex;
@@ -66,12 +57,10 @@
         .status-icons i {
             margin-left: 4px;
         }
-
-        /* App Header Section */
         .app-header {
             background-color: #005ce6;
             color: #ffffff;
-            padding: 15px 20px 60px 20px; /* Padding bottom exposes balance card overlap */
+            padding: 15px 20px 60px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -115,17 +104,13 @@
             gap: 15px;
             font-size: 18px;
         }
-
-        /* App Body Scroll Container */
         .app-body {
             flex: 1;
             padding: 0 20px;
-            margin-top: -45px; /* Overlaps header space */
+            margin-top: -45px;
             overflow-y: auto;
-            padding-bottom: 80px; /* Leaves space for bottom navigation bar */
+            padding-bottom: 80px;
         }
-
-        /* Floating Balance Card */
         .balance-card {
             background: #ffffff;
             border-radius: 16px;
@@ -155,8 +140,6 @@
             font-size: 22px;
             margin-right: 2px;
         }
-
-        /* Services App Grid Mapping */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -196,8 +179,6 @@
             font-weight: 500;
             text-align: center;
         }
-
-        /* Custom Icon Background Palette Colors */
         .blue-bg   { background-color: #e6f0ff; color: #005ce6; }
         .green-bg  { background-color: #e6f7ed; color: #10b981; }
         .orange-bg { background-color: #fff1e6; color: #f59e0b; }
@@ -206,8 +187,6 @@
         .teal-bg   { background-color: #e0f2fe; color: #0ea5e9; }
         .yellow-bg { background-color: #fef9c3; color: #eab308; }
         .gray-bg   { background-color: #f3f4f6; color: #6b7280; }
-
-        /* Promotional Banner Section */
         .promo-section {
             margin-top: 25px;
         }
@@ -238,8 +217,6 @@
             font-size: 12px;
             opacity: 0.8;
         }
-
-        /* Absolute Positioned Bottom Navigation Bar */
         .bottom-nav {
             position: absolute;
             bottom: 0;
@@ -278,14 +255,8 @@
     </style>
 </head>
 <body class="flex justify-center items-center min-h-screen bg-slate-900 p-0 sm:p-4">
-
-    <!-- Mobile Frame Container (Simulates App View) -->
     <div class="w-full sm:max-w-[420px] h-[100vh] sm:h-[880px] bg-white sm:rounded-[36px] shadow-2xl flex flex-col relative overflow-hidden">
-
-        <!-- Top Header & Blue Wallet Card Section -->
         <div class="bg-gradient-to-b from-[#0052CC] to-[#0070FF] text-white px-4 pt-5 pb-8 relative rounded-b-[24px] shadow-lg z-10">
-
-            <!-- Top Nav Row -->
             <div class="flex justify-between items-center mb-4">
                 <div class="flex items-center space-x-2">
                     <div class="w-8 h-8 rounded-full bg-white text-[#0052CC] font-extrabold flex items-center justify-center text-sm shadow">
@@ -304,8 +275,6 @@
                     <button onclick="openModal('Help & Support', 'Welcome to GCash Help Center! How can we assist you today?')" class="bg-blue-700 bg-opacity-70 hover:bg-blue-600 text-xs font-bold px-3 py-1.5 rounded-full border border-blue-400 transition">HELP</button>
                 </div>
             </div>
-
-            <!-- Tabs: Wallet, Save, Borrow, Invest -->
             <div class="flex justify-between items-center border-b border-blue-400 border-opacity-40 pb-2 mb-5">
                 <button onclick="switchTab('Wallet')" id="tab-Wallet" class="text-sm font-bold text-white pb-1 relative transition">
                     Wallet
@@ -324,8 +293,6 @@
                     <div id="indicator-Invest" class="absolute -bottom-2 left-0 right-0 h-1 bg-transparent rounded-full"></div>
                 </button>
             </div>
-
-            <!-- Available Balance Row -->
             <div class="flex justify-between items-end">
                 <div>
                     <div class="text-xs text-blue-200 font-medium tracking-wide uppercase mb-1 flex items-center space-x-1">
@@ -345,46 +312,32 @@
                 </button>
             </div>
         </div>
-
-        <!-- Scrollable Body Content -->
         <div class="flex-1 overflow-y-auto pb-24 no-scrollbar">
-
-            <!-- Main Feature Grid Icons -->
             <div class="bg-white mx-4 -mt-3 rounded-2xl shadow-md p-4 grid grid-cols-4 gap-y-4 gap-x-2 text-center relative z-20 border border-slate-100">
-
-                <!-- Send (Opens Send Money with Clickable Fake Contacts) -->
                 <div onclick="openSendMoneyModal()" class="flex flex-col items-center cursor-pointer group">
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
                         <i class="fa-solid fa-paper-plane"></i>
                     </div>
                     <span class="text-xs font-medium text-slate-700">Send</span>
                 </div>
-
-                <!-- Load -->
                 <div onclick="openFeatureModal('Buy Load', 'Top up prepaid load for Globe, TM, Smart, TNT, DITO, and more.')" class="flex flex-col items-center cursor-pointer group">
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
                         <i class="fa-solid fa-mobile-screen-button"></i>
                     </div>
                     <span class="text-xs font-medium text-slate-700">Load</span>
                 </div>
-
-                <!-- Transfer -->
                 <div onclick="openFeatureModal('Bank Transfer', 'Send money to over 40+ local banks and e-wallets instantly.')" class="flex flex-col items-center cursor-pointer group">
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
                         <i class="fa-solid fa-building-columns"></i>
                     </div>
                     <span class="text-xs font-medium text-slate-700">Transfer</span>
                 </div>
-
-                <!-- Bills -->
                 <div onclick="openFeatureModal('Pay Bills', 'Settle electric, water, credit card, and internet bills securely without lines.')" class="flex flex-col items-center cursor-pointer group">
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
                     </div>
                     <span class="text-xs font-medium text-slate-700">Bills</span>
                 </div>
-
-                <!-- GStocks PH -->
                 <div onclick="openFeatureModal('GStocks PH', 'Trade local top Philippine stocks easily and securely right inside your GCash app.')" class="flex flex-col items-center cursor-pointer group relative">
                     <span class="absolute -top-2 -right-1 bg-red-500 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full shadow-sm animate-pulse">BUY NOW</span>
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
@@ -392,34 +345,25 @@
                     </div>
                     <span class="text-xs font-medium text-slate-700">GStocks PH</span>
                 </div>
-
-                <!-- Cards -->
                 <div onclick="openFeatureModal('GCash Cards', 'Manage your physical GCash Visa/Mastercard and virtual cards.')" class="flex flex-col items-center cursor-pointer group">
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
                         <i class="fa-solid fa-credit-card"></i>
                     </div>
                     <span class="text-xs font-medium text-slate-700">Cards</span>
                 </div>
-
-                <!-- A+ Rewards -->
                 <div onclick="openFeatureModal('A+ Rewards', 'Collect points, redeem vouchers, and win cashback rewards daily.')" class="flex flex-col items-center cursor-pointer group">
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
                         <i class="fa-solid fa-gift"></i>
                     </div>
                     <span class="text-xs font-medium text-slate-700">A+ Rewards</span>
                 </div>
-
-                <!-- Commute -->
                 <div onclick="openFeatureModal('Commute Pay', 'Scan QR codes for beep cards, buses, trains, and modern jeepney fares.')" class="flex flex-col items-center cursor-pointer group">
                     <div class="w-12 h-12 bg-blue-50 text-[#0052CC] rounded-2xl flex items-center justify-center text-lg mb-1 group-hover:bg-[#0052CC] group-hover:text-white transition shadow-sm">
                         <i class="fa-solid fa-bus"></i>
                     </div>
                     <span class="text-xs font-medium text-slate-700">Commute</span>
                 </div>
-
             </div>
-
-            <!-- Quick Contacts Strip (Clickable Fake Contacts) -->
             <div class="mt-5 px-4">
                 <div class="flex justify-between items-center mb-2.5">
                     <h2 class="text-sm font-bold text-slate-800">Send to Contacts</h2>
@@ -427,50 +371,36 @@
                 </div>
                 <div id="home-contacts-strip" class="flex space-x-3 overflow-x-auto no-scrollbar pb-1"></div>
             </div>
-
-            <!-- Explore the App Section -->
             <div class="mt-5 px-4">
                 <div class="flex justify-between items-center mb-3">
                     <h2 class="text-sm font-bold text-slate-800">Explore the App</h2>
                     <button onclick="openFeatureModal('Explore All Services', 'Browse all 50+ integrated financial and lifestyle services on GCash.')" class="text-xs font-semibold text-[#0052CC] hover:underline">View All</button>
                 </div>
-
-                <!-- Horizontal Scrollable Services -->
                 <div class="flex space-x-3 overflow-x-auto no-scrollbar pb-2">
-
-                    <!-- My Savings -->
                     <div onclick="openFeatureModal('My Savings by CIMB', 'Earn up to 2.6% interest p.a. with zero minimum deposit.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
                         <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center text-base mb-2">
                             <i class="fa-solid fa-piggy-bank"></i>
                         </div>
                         <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">My Savings</span>
                     </div>
-
-                    <!-- Investips -->
                     <div onclick="openFeatureModal('Investips', 'Learn expert tips and strategies on how to grow your wealth through GFunds & GStocks.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
                         <div class="w-10 h-10 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center text-base mb-2">
                             <i class="fa-solid fa-lightbulb"></i>
                         </div>
                         <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">Investips</span>
                     </div>
-
-                    <!-- Earn P20 -->
                     <div onclick="openFeatureModal('Earn P20 Referral', 'Invite your friends to GCash and both of you get rewarded instantly!')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
                         <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center text-xs font-bold mb-2 shadow">
                             ₱20
                         </div>
                         <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">Earn P20...</span>
                     </div>
-
-                    <!-- GLoan -->
                     <div onclick="openFeatureModal('GLoan Cash Loan', 'Get instant cash loans up to ₱50,000 disbursed directly to your wallet.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
                         <div class="w-10 h-10 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-base mb-2">
                             <i class="fa-solid fa-hand-holding-dollar"></i>
                         </div>
                         <span class="text-[11px] font-medium text-slate-700 text-center truncate w-full">GLoan</span>
                     </div>
-
-                    <!-- Ginsure -->
                     <div onclick="openFeatureModal('GInsure Protection', 'Protect yourself and your loved ones with affordable insurance starting at ₱25.')" class="min-w-[80px] flex flex-col items-center bg-white p-3 rounded-2xl shadow-sm border border-slate-100 cursor-pointer hover:border-blue-300 transition">
                         <div class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-base mb-2">
                             <i class="fa-solid fa-shield-halved"></i>
@@ -480,11 +410,8 @@
 
                 </div>
             </div>
-
-            <!-- Promotional Banner Carousel -->
             <div class="mt-5 px-4">
                 <div class="relative bg-gradient-to-r from-[#0047AB] via-[#0052CC] to-[#1E90FF] rounded-2xl p-5 text-white shadow-md overflow-hidden cursor-pointer" onclick="openFeatureModal('IPO is here! Buy GCash Shares', 'Participate in the historic public offering through GStocks PH. Invest today with low minimum capital requirements.')">
-                    <!-- Decorative background shapes -->
                     <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white bg-opacity-10 rounded-full blur-xl"></div>
                     <div class="relative z-10">
                         <span class="bg-blue-600 bg-opacity-80 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider border border-blue-400">Featured Promo</span>
@@ -497,47 +424,32 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Date / Activity Section Header -->
             <div class="mt-6 px-4 flex justify-between items-center text-slate-600 text-xs font-semibold">
                 <span>Recent GCash Deductions</span>
                 <i class="fa-solid fa-calendar-days text-slate-400"></i>
             </div>
-
-            <!-- Recent GCash Transactions List -->
             <div id="gcash-recent-tx" class="mt-2 px-4 space-y-2"></div>
 
         </div>
-
-        <!-- Bottom Navigation Bar -->
         <div class="absolute bottom-0 left-0 right-0 h-20 bg-white border-t border-slate-200 flex justify-around items-center px-2 z-30 shadow-lg">
-
-            <!-- Home Nav -->
             <button onclick="switchNav('Home')" id="nav-Home" class="flex flex-col items-center justify-center text-[#0052CC] transition flex-1">
                 <i class="fa-solid fa-house text-lg mb-1"></i>
                 <span class="text-[10px] font-bold">Home</span>
             </button>
-
-            <!-- Inbox Nav -->
             <button onclick="switchNav('Inbox')" id="nav-Inbox" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1 relative">
                 <span class="absolute top-0 right-4 w-2 h-2 bg-red-500 rounded-full"></span>
                 <i class="fa-solid fa-envelope text-lg mb-1"></i>
                 <span class="text-[10px] font-medium">Inbox</span>
             </button>
-            <!-- Central QR Scan Button -->
             <div class="flex-1 flex justify-center -mt-6">
                 <button onclick="openQRModal()" class="w-14 h-14 bg-[#0052CC] hover:bg-blue-600 text-white rounded-full flex items-center justify-center shadow-xl border-4 border-white transition transform active:scale-95 group">
                     <i class="fa-solid fa-qrcode text-2xl group-hover:rotate-12 transition"></i>
                 </button>
             </div>
-
-            <!-- Transactions Nav -->
             <button onclick="switchNav('Transactions')" id="nav-Transactions" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1">
                 <i class="fa-solid fa-receipt text-lg mb-1"></i>
                 <span class="text-[10px] font-medium">Transactions</span>
             </button>
-
-            <!-- Profile Nav -->
             <button onclick="switchNav('Profile')" id="nav-Profile" class="flex flex-col items-center justify-center text-slate-400 hover:text-slate-600 transition flex-1">
                 <i class="fa-solid fa-user text-lg mb-1"></i>
                 <span class="text-[10px] font-medium">Profile</span>
@@ -546,8 +458,6 @@
         </div>
 
     </div>
-
-    <!-- Interactive Custom Modal Popup -->
     <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content-box">
             <div class="flex justify-between items-center mb-4">
@@ -569,8 +479,6 @@
             </div>
         </div>
     </div>
-
-    <!-- JavaScript Application Logic -->
     <script>
         const API_BASE = window.location.origin;
 
@@ -664,8 +572,6 @@
                 console.error('Could not sync GCash balance:', err);
             }
         }
-
-        // Switch Tabs (Wallet, Save, Borrow, Invest)
         function switchTab(tabName) {
             activeTab = tabName;
             const tabs = ['Wallet', 'Save', 'Borrow', 'Invest'];
@@ -687,8 +593,6 @@
                 openFeatureModal(`${tabName} Dashboard`, `Welcome to GCash ${tabName}! Explore high-yield savings, fast loans, and portfolio investments tailored for you.`);
             }
         }
-
-        // Switch Bottom Nav
         function switchNav(navName) {
             activeNav = navName;
             const navs = ['Home', 'Inbox', 'Transactions', 'Profile'];
@@ -706,8 +610,6 @@
                 openFeatureModal(`${navName} View`, `You are currently viewing your GCash ${navName}. All recent updates and logs are displayed here.`);
             }
         }
-
-        // Modal Controls
         const modal = document.getElementById('custom-modal');
         const modalContentBox = document.getElementById('modal-content-box');
         const modalTitle = document.getElementById('modal-title');
@@ -882,8 +784,6 @@
                 modalActionBtn.innerText = 'Send Money';
             }
         }
-
-        // Close modal on background click
         modal.addEventListener('click', (e) => {
             if (e.target === modal) {
                 closeModal();
